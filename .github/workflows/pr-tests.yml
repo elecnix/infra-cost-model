@@ -109,6 +109,41 @@ jobs:
             exit 1
           fi
 
+  validate-examples:
+    # CONTRIBUTING.md asks for `validate` on every example a pull request adds
+    # or changes. This job runs it over every example, so a model that stops
+    # validating fails here and names the file. Like the other jobs it has no
+    # branch or path filter, for the stacked-PR reason given at the top.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e .
+
+      - name: Validate every example model
+        run: |
+          shopt -s nullglob
+          files=(examples/*.yaml examples/*.yml)
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "no example models found under examples/" >&2
+            exit 1
+          fi
+          failed=""
+          for f in "${files[@]}"; do
+            python -m infra_cost_model.cli validate "$f" || failed="$failed $f"
+          done
+          if [ -n "$failed" ]; then
+            echo "These example models fail validate:$failed" >&2
+            exit 1
+          fi
+
   wheel-install:
     # The test job imports the package from the source tree, where every data
     # file is present whatever the packaging says. This job installs the built
