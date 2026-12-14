@@ -148,6 +148,19 @@ aws:
     - service: "Amazon Bedrock"
       catalogServices: [AmazonBedrock]
 
+    # Bedrock bills each model family as its own Cost Explorer service, named
+    # after the model. The catalog names the provider, not the model, so these
+    # are bill names with no service code, like Amazon Kinesis below: a node
+    # states the model's service in `billingLines` and prices it itself.
+    - service: "Claude Opus 5.5 (Amazon Bedrock Edition)"
+    - service: "Claude Sonnet 5.5 (Amazon Bedrock Edition)"
+    - service: "Claude Haiku 5.5 (Amazon Bedrock Edition)"
+    - service: "Claude Haiku 4.5 (Amazon Bedrock Edition)"
+    - service: "Claude Sonnet 4.6 (Amazon Bedrock Edition)"
+    - service: "OpenAI GPT-6 Astra (Amazon Bedrock Edition)"
+    - service: "OpenAI GPT-6.1 Sol (Amazon Bedrock Edition)"
+    - service: "OpenAI GPT-6.1 Terra (Amazon Bedrock Edition)"
+
     # Names a real bill prints that the catalog has no service code for yet. A
     # node states the exact usage type in its own `billingLines`.
     - service: "Amazon Kinesis"
